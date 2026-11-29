@@ -1,8 +1,8 @@
-# ANIMALS OFFICIAL ICON RING MAKER
+# ANIMALS PLAYGROUND ICON RING MAKER
 
 お気に入りの写真に ANIMALS のアイコンリングを重ね、1500 × 1500 px の透過 PNG として保存できる Web アプリです。利用者が選ぶ写真は JPEG、PNG、WebP に対応しています。写真の読み込み・編集・合成はブラウザ内で完結し、写真はサーバーへ送信されません。アプリのインストール、会員登録、ログインは不要です。
 
-公開先は [GitHub Pages](https://animals-official.github.io/ring/) です。
+公開先は [GitHub Pages](https://animals-official.github.io/playground/) です。
 
 ## GitHub Pages で公開する
 
