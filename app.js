@@ -388,7 +388,7 @@ async function loadStickers(){
     for(const {name,file} of entries){
       const b=document.createElement('button'), image=new Image(), label=document.createElement('span');
       b.type='button';b.className='ring';image.alt='';image.src='./stickers/'+encodeURIComponent(file);label.textContent=name;b.append(image,label);
-      b.onclick=async()=>{try{await image.decode();const s={...defaults,x:350,y:350,image,name,flip:false};stickers.push(s);selectSticker(s);}catch{status.textContent='素材を読み込めませんでした。';}};
+      b.onclick=async()=>{try{await image.decode();const s={...defaults,x:350,y:350,image,name,flip:false};stickers.push(s);selectSticker(s);if(!matchMedia("(prefers-reduced-motion: reduce)").matches)canvas.animate?.([{transform:"scale(.975)"},{transform:"scale(1.025)"},{transform:"scale(1)"}],{duration:280,easing:"ease-out"});}catch{status.textContent='素材を読み込めませんでした。';}};
       get('stickers').append(b);
     }
   }catch{status.textContent='ミニキャラ一覧を取得できませんでした。';}
@@ -396,3 +396,5 @@ async function loadStickers(){
 selectSticker(null);
 loadRings();
 loadStickers();
+
+for(const type of ['rings','stickers']){get('tab-'+type).addEventListener('click',()=>{for(const t of ['rings','stickers']){get('tab-'+t).setAttribute('aria-pressed',String(t===type));get(t==='rings'?'ring-pane':'sticker-pane').hidden=t!==type;}});}
